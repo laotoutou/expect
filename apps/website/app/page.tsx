@@ -1789,8 +1789,8 @@ export default function HomePage() {
                       real browser with Playwright.
                     </div>
                     <div className="[letter-spacing:0em] font-['OpenRunde-Medium','Open_Runde',system-ui,sans-serif] font-medium text-[15px]/5.5 text-[#858585] mb-2.5">
-                      It hooks into your existing agent (Claude Code, Codex, Cursor) and runs
-                      entirely on your machine.
+                      The Expect process runs on your machine and hooks into your existing agent
+                      (Claude Code, Codex, Cursor). It launches a local browser by default.
                     </div>
                     <div className="[letter-spacing:0em] font-['OpenRunde-Medium','Open_Runde',system-ui,sans-serif] font-medium text-[15px]/5.5 text-[#858585] mb-2.5">
                       It checks for:
@@ -1915,6 +1915,27 @@ export default function HomePage() {
                 question: "Does it work in CI?",
                 answer:
                   "Yes. Use --ci or the add github-action command to set up a workflow that tests every PR. In CI mode it runs headless, skips cookie extraction, auto-approves the plan, and enforces a 30-minute timeout.",
+              },
+              {
+                question: "Can Expect use an existing Chrome session?",
+                answer: (
+                  <div className="[letter-spacing:0em] font-['OpenRunde-Medium','Open_Runde',system-ui,sans-serif] font-medium text-[15px]/5.5 text-[#858585] mt-1.5">
+                    <p>
+                      Set <code>EXPECT_CDP_URL</code> in the Expect MCP server’s environment to
+                      attach to a running Chromium browser with a browser-level CDP WebSocket URL.
+                      Expect opens a tab in the existing profile. Use a dedicated test profile and
+                      keep the connection URL private.
+                    </p>
+                    <p className="mt-1.5">
+                      For a hosted session, use your provider’s authenticated WebSocket URL. The{" "}
+                      <a className="underline" href="https://cloudbrowser.tv/docs/connections">
+                        Cloudbrowser connection guide
+                      </a>{" "}
+                      shows where to create one. The browser itself needs access to the site under
+                      test.
+                    </p>
+                  </div>
+                ),
               },
               { question: "Does it support mobile testing?", answer: "Coming soon." },
               {
